@@ -7,7 +7,7 @@ export const fmtTime = (iso: string) => new Date(iso).toLocaleTimeString('sl-SI'
 export const durMs = (s: string, e: string) => new Date(e).getTime() - new Date(s).getTime();
 export const fmtDur = (s: string, e: string) => {
   const ms = durMs(s, e);
-  return `${Math.floor(ms / 3_600_000)}U ${String(Math.floor((ms % 3_600_000) / 60_000)).padStart(2, '0')}M`;
+  return `${Math.floor(ms / 3_600_000)} h ${String(Math.floor((ms % 3_600_000) / 60_000)).padStart(2, "0")} min`;
 };
 /** ISO → vrednost za <input type="datetime-local"> v lokalnem času */
 export const toLocalInput = (iso: string | null) => {
@@ -21,7 +21,7 @@ export function toCsv(rows: { name?: string; email?: string; start_time: string;
   const head = 'Ime in priimek;E-naslov;Datum;Začetek;Konec;Trajanje (h)';
   const lines = rows.map(r => [
     r.name ?? '', r.email ?? '', fmtDate(r.start_time), fmtTime(r.start_time),
-    r.end_time ? fmtTime(r.end_time) : 'V DELU',
+    r.end_time ? fmtTime(r.end_time) : 'V delu',
     r.end_time ? (durMs(r.start_time, r.end_time) / 3_600_000).toFixed(2).replace('.', ',') : ''
   ].map(esc).join(';'));
   return '﻿' + [head, ...lines].join('\n');

@@ -22,20 +22,20 @@ export function LoginView({ onLogin }: { onLogin: (u: User, token: string) => vo
   }
 
   return (
-    <div className="page">
-      <header className="topbar"><span className="logo">WORKTRACK</span><span className="who">EVIDENCA DELOVNEGA ČASA v2.0</span></header>
+    <div className="page login">
+      <header className="topbar"><span className="logo">WorkTrack</span><span className="who">Evidenca delovnega časa</span></header>
       <Ticker />
       <main style={{ flex: 1, display: 'grid', placeItems: 'center', padding: 32 }}>
         <form onSubmit={submit} style={{ width: '100%', maxWidth: 460 }}>
-          <h1 className="h-xl su">PRIJAVA</h1>
-          <p className="sub" style={{ marginBottom: 32 }}>// Vpišite svoje podatke za dostop</p>
+          <h1 className="h-xl su">Prijava</h1>
+          <p className="sub" style={{ marginBottom: 32 }}>Vpišite svoje podatke za dostop.</p>
           <div className="box big su" style={{ padding: 32, animation: shake ? 'shake .4s' : undefined }}>
-            {err && <div className="err" role="alert">✕ {err}</div>}
+            {err && <div className="err" role="alert">{err}</div>}
             <label className="label" htmlFor="email">E-naslov</label>
             <input id="email" className="input" type="email" autoComplete="username" value={email} onChange={e => setEmail(e.target.value)} placeholder="ime@podjetje.si" required style={{ marginBottom: 20 }} />
             <label className="label" htmlFor="pw">Geslo</label>
             <input id="pw" className="input" type="password" autoComplete="current-password" value={password} onChange={e => setPassword(e.target.value)} placeholder="••••••••" required style={{ marginBottom: 28 }} />
-            <button className="btn full" disabled={busy}>{busy ? 'PRIJAVLJAM…' : 'VSTOPI →'}</button>
+            <button className="btn full" disabled={busy}>{busy ? 'Prijavljam…' : 'Vstopi'}</button>
           </div>
           <p className="sub" style={{ marginTop: 18 }}>Demo: ana.novak@podjetje.si / test123 · admin@podjetje.si / admin123</p>
         </form>

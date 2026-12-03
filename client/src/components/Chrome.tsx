@@ -12,9 +12,9 @@ export function Ticker({ active, name }: { active?: boolean; name?: string }) {
 export function TopBar({ admin, name, onLogout, center }: { admin?: boolean; name: string; onLogout: () => void; center?: ReactNode }) {
   return (
     <header className={`topbar${admin ? ' admin' : ''}`}>
-      <span className="logo">WORKTRACK{admin && <em>ADMIN</em>}</span>
+      <span className="logo">WorkTrack{admin && <em>admin</em>}</span>
       {center}
-      <div className="who"><span>{name.toUpperCase()}</span><button className="btn ghost" onClick={onLogout}>ODJAVA</button></div>
+      <div className="who"><span>{name}</span><button className="btn ghost" onClick={onLogout}>Odjava</button></div>
     </header>
   );
 }
@@ -23,7 +23,7 @@ export function Stat({ value, label, accent }: { value: ReactNode; label: string
   return <div className={`stat su${accent ? ' acc' : ''}`}><b>{value}</b><span>{label}</span></div>;
 }
 
-const SEV = { violation: 'KRŠITEV', warning: 'OPOZORILO', unknown: 'NEZNANO' } as const;
+const SEV = { violation: 'Kršitev', warning: 'Opozorilo', unknown: 'Neznano' } as const;
 
 export function FindingItem({ f, who }: { f: Finding; who?: string }) {
   return (

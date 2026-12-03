@@ -60,14 +60,14 @@ export function AdminView({ user, api, onLogout }: { user: User; api: Api; onLog
     try {
       if (edit.id) await api.put(`/records/${edit.id}`, body);
       else await api.post('/records', { ...body, user_id: edit.user_id });
-      setEdit(null); flash('✓ SHRANJENO V REVIZIJSKO SLED'); load();
+      setEdit(null); flash('Shranjeno v revizijsko sled'); load();
     } catch (e) { setErr((e as Error).message); }
   }
 
   async function remove(id: number) {
     const reason = prompt('Razlog za izbris (obvezno, zapiše se v revizijsko sled):');
     if (!reason) return;
-    try { await api.del(`/records/${id}`, { reason }); flash('✓ IZBRISANO'); load(); }
+    try { await api.del(`/records/${id}`, { reason }); flash('Izbrisano'); load(); }
     catch (e) { setErr((e as Error).message); }
   }
 
@@ -75,7 +75,7 @@ export function AdminView({ user, api, onLogout }: { user: User; api: Api; onLog
     try {
       await api.post('/users', { ...newUser, weekly_hours: Number(newUser.weekly_hours) });
       setNewUser({ name: '', email: '', password: '', role: 'employee', weekly_hours: 40 });
-      flash('✓ ZAPOSLENI DODAN'); load();
+      flash('Zaposleni dodan'); load();
     } catch (e) { setErr((e as Error).message); }
   }
 
@@ -84,49 +84,49 @@ export function AdminView({ user, api, onLogout }: { user: User; api: Api; onLog
       <TopBar admin name={user.name} onLogout={onLogout} />
       <Ticker />
       <main className="wrap" style={{ maxWidth: 1150 }}>
-        <h1 className="h-xl su">NADZORNA<br />PLOŠČA</h1>
+        <h1 className="h-xl su">Nadzorna plošča</h1>
         <div className="stats">
-          <Stat value={employees.length} label="ZAPOSLENIH" />
-          <Stat value={records.length} label="ZAPISOV" accent />
-          <Stat value={`${totalH.toFixed(0)}h`} label="SKUPAJ UR" />
-          <Stat value={violations} label="KRŠITEV ZDR-1" />
+          <Stat value={employees.length} label="Zaposlenih" />
+          <Stat value={records.length} label="Zapisov" accent />
+          <Stat value={`${totalH.toFixed(0)}h`} label="Skupaj ur" />
+          <Stat value={violations} label="Kršitev ZDR-1" />
         </div>
-        {err && <div className="err">✕ {err}</div>}
+        {err && <div className="err">{err}</div>}
         <nav className="tabs">
-          {([['records', 'EVIDENCE'], ['compliance', `SKLADNOST${violations ? ` (${violations})` : ''}`], ['audit', 'REVIZIJSKA SLED'], ['employees', 'ZAPOSLENI'], ['add', '+ DODAJ']] as [Tab, string][])
+          {([['records', 'Evidence'], ['compliance', `Skladnost${violations ? ` (${violations})` : ''}`], ['audit', 'Revizijska sled'], ['employees', 'Zaposleni'], ['add', 'Dodaj zaposlenega']] as [Tab, string][])
             .map(([k, l]) => <button key={k} className={tab === k ? 'on' : ''} onClick={() => setTab(k)}>{l}</button>)}
         </nav>
 
         {tab === 'records' && <section className="tabpanel">
           <div className="toolbar">
             <select className="input sm" style={{ width: 'auto' }} value={filter} onChange={e => setFilter(e.target.value)}>
-              <option value="all">VSI ZAPOSLENI</option>
-              {employees.map(u => <option key={u.id} value={u.id}>{u.name.toUpperCase()}</option>)}
+              <option value="all">Vsi zaposleni</option>
+              {employees.map(u => <option key={u.id} value={u.id}>{u.name}</option>)}
             </select>
-            <button className="btn sm" onClick={exportCsv}>⬇ CSV</button>
-            <button className="btn sm acid" onClick={() => setEdit({ id: null, user_id: employees[0]?.id ?? 0, start: '', end: '', reason: '' })}>+ ROČNI VNOS</button>
+            <button className="btn sm" onClick={exportCsv}>Izvozi CSV</button>
+            <button className="btn sm acid" onClick={() => setEdit({ id: null, user_id: employees[0]?.id ?? 0, start: '', end: '', reason: '' })}>Ročni vnos</button>
             {msg && <span className="ok">{msg}</span>}
-            <span className="count">{filtered.length} ZAPISOV</span>
+            <span className="count">{filtered.length} zapisov</span>
           </div>
           <div style={{ overflowX: 'auto' }}>
             <table>
-              <thead><tr><th>#</th><th>ZAPOSLENI</th><th>DATUM</th><th>ZAČETEK</th><th>KONEC</th><th>TRAJANJE</th><th></th></tr></thead>
+              <thead><tr><th>#</th><th>Zaposleni</th><th>Datum</th><th>Začetek</th><th>Konec</th><th>Trajanje</th><th></th></tr></thead>
               <tbody>{filtered.map(r => (
                 <tr key={r.id}>
                   <td>{r.id}{flagged.has(r.id) && <span title="Vključeno v ugotovitev skladnosti" style={{ color: 'var(--blood)' }}> ⚠</span>}</td>
                   <td className="name">{r.name}</td>
                   <td>{fmtDate(r.start_time)}</td>
                   <td className="start">{fmtTime(r.start_time)}</td>
-                  <td>{r.end_time ? fmtTime(r.end_time) : <span className="live">V DELU</span>}</td>
+                  <td>{r.end_time ? fmtTime(r.end_time) : <span className="live">v delu</span>}</td>
                   <td>{r.end_time ? <span className="dur">{fmtDur(r.start_time, r.end_time)}</span> : '—'}</td>
                   <td style={{ display: 'flex', gap: 6 }}>
-                    <button className="btn sm" onClick={() => setEdit({ id: r.id, user_id: r.user_id, start: toLocalInput(r.start_time), end: toLocalInput(r.end_time), reason: '' })}>UREDI</button>
+                    <button className="btn sm" onClick={() => setEdit({ id: r.id, user_id: r.user_id, start: toLocalInput(r.start_time), end: toLocalInput(r.end_time), reason: '' })}>Uredi</button>
                     <button className="btn sm blood" onClick={() => remove(r.id)}>✕</button>
                   </td>
                 </tr>))}
               </tbody>
             </table>
-            {filtered.length === 0 && <div className="empty">— NI ZAPISOV —</div>}
+            {filtered.length === 0 && <div className="empty">Ni zapisov</div>}
           </div>
         </section>}
 
@@ -135,21 +135,21 @@ export function AdminView({ user, api, onLogout }: { user: User; api: Api; onLog
           {compliance.map(c => (
             <div key={c.user.id}>
               <div className="toolbar" style={{ background: '#fff' }}>
-                <b style={{ fontFamily: 'var(--display)', fontSize: 22, letterSpacing: '.05em' }}>{c.user.name.toUpperCase()}</b>
+                <b className="panel-title">{c.user.name}</b>
                 <span className="sub" style={{ margin: 0 }}>Ta teden: {c.summary.weekHours} h · Skupaj: {c.summary.totalHours} h{c.summary.openRecords ? ` · Odprte: ${c.summary.openRecords}` : ''}</span>
-                <span className="count">{c.findings.length ? `${c.findings.length} UGOTOVITEV` : '✓ SKLADNO'}</span>
+                <span className="count">{c.findings.length ? `${c.findings.length} ugotovitev` : 'Skladno'}</span>
               </div>
               {c.findings.map((f, i) => <FindingItem key={i} f={f} />)}
             </div>
           ))}
-          {compliance.length === 0 && <div className="empty">— NI ZAPOSLENIH —</div>}
+          {compliance.length === 0 && <div className="empty">Ni zaposlenih</div>}
         </section>}
 
         {tab === 'audit' && <section className="tabpanel">
           <div className="toolbar"><span className="sub" style={{ margin: 0 }}>Vsaka sprememba je zapisana (kdo, kdaj, kaj, stanje prej/potem, razlog). Zapisov ni mogoče spreminjati.</span></div>
           <div style={{ overflowX: 'auto' }}>
             <table>
-              <thead><tr><th>ČAS</th><th>KDO</th><th>DEJANJE</th><th>OBJEKT</th><th>SPREMEMBA</th><th>RAZLOG</th></tr></thead>
+              <thead><tr><th>Čas</th><th>Kdo</th><th>Dejanje</th><th>Objekt</th><th>Sprememba</th><th>Razlog</th></tr></thead>
               <tbody>{audit.map(a => (
                 <tr key={a.id}>
                   <td>{fmtDate(a.created_at)} {fmtTime(a.created_at)}</td>
@@ -163,7 +163,7 @@ export function AdminView({ user, api, onLogout }: { user: User; api: Api; onLog
                 </tr>))}
               </tbody>
             </table>
-            {audit.length === 0 && <div className="empty">— PRAZNO —</div>}
+            {audit.length === 0 && <div className="empty">Prazno</div>}
           </div>
         </section>}
 
@@ -172,7 +172,7 @@ export function AdminView({ user, api, onLogout }: { user: User; api: Api; onLog
             const c = compliance.find(x => x.user.id === u.id);
             return (
               <div key={u.id} className="toolbar" style={{ background: '#fff', padding: '18px 24px' }}>
-                <div><b style={{ font: '28px var(--display)', letterSpacing: '.04em' }}>{u.name.toUpperCase()}</b><div className="sub" style={{ marginTop: 0 }}>{u.email} · {u.weekly_hours} h/teden</div></div>
+                <div><b className="panel-title">{u.name}</b><div className="sub" style={{ marginTop: 0 }}>{u.email} · {u.weekly_hours} h/teden</div></div>
                 <span className="count">{c ? `${c.summary.weekHours} h ta teden · ${c.findings.length} ugotovitev` : ''}</span>
               </div>
             );
@@ -185,7 +185,7 @@ export function AdminView({ user, api, onLogout }: { user: User; api: Api; onLog
               <div key={k}><label className="label">{l}</label><input className="input" type={t} value={newUser[k]} onChange={e => setNewUser(p => ({ ...p, [k]: e.target.value }))} /></div>
             ))}
             <div><label className="label">Vloga</label>
-              <select className="input" value={newUser.role} onChange={e => setNewUser(p => ({ ...p, role: e.target.value }))}><option value="employee">ZAPOSLENI</option><option value="admin">ADMIN</option></select></div>
+              <select className="input" value={newUser.role} onChange={e => setNewUser(p => ({ ...p, role: e.target.value }))}><option value="employee">Zaposleni</option><option value="admin">Admin</option></select></div>
           </div>
           <div style={{ marginTop: 24, display: 'flex', gap: 16, alignItems: 'center' }}>
             <button className="btn" onClick={addUser}>DODAJ →</button>{msg && <span className="ok">{msg}</span>}
@@ -195,8 +195,8 @@ export function AdminView({ user, api, onLogout }: { user: User; api: Api; onLog
 
       {edit && <div className="modal-bg" onClick={e => e.target === e.currentTarget && setEdit(null)}>
         <div className="box big modal" role="dialog" aria-label="Urejanje evidence">
-          <h2 style={{ font: '32px var(--display)', letterSpacing: '.05em', marginBottom: 16 }}>{edit.id ? `POPRAVEK #${edit.id}` : 'ROČNI VNOS'}</h2>
-          {err && <div className="err">✕ {err}</div>}
+          <h2 style={{ font: '800 26px var(--body)', letterSpacing: '-.02em', marginBottom: 16 }}>{edit.id ? `Popravek #${edit.id}` : 'Ročni vnos'}</h2>
+          {err && <div className="err">{err}</div>}
           {!edit.id && <><label className="label">Zaposleni</label>
             <select className="input" value={edit.user_id} onChange={e => setEdit({ ...edit, user_id: Number(e.target.value) })} style={{ marginBottom: 14 }}>
               {employees.map(u => <option key={u.id} value={u.id}>{u.name}</option>)}</select></>}
@@ -207,8 +207,8 @@ export function AdminView({ user, api, onLogout }: { user: User; api: Api; onLog
           <label className="label" style={{ marginTop: 14 }}>Razlog (obvezno — zapiše se v revizijsko sled)</label>
           <textarea className="input" rows={3} value={edit.reason} onChange={e => setEdit({ ...edit, reason: e.target.value })} placeholder="npr. Delavec je pozabil zaključiti delo, odšel ob 16:00 (potrdil vodja)" />
           <div style={{ display: 'flex', gap: 12, marginTop: 20 }}>
-            <button className="btn acid" onClick={saveEdit} disabled={edit.reason.trim().length < 5 || !edit.start}>SHRANI</button>
-            <button className="btn" onClick={() => { setEdit(null); setErr(''); }}>PREKLIČI</button>
+            <button className="btn acid" onClick={saveEdit} disabled={edit.reason.trim().length < 5 || !edit.start}>Shrani</button>
+            <button className="btn" onClick={() => { setEdit(null); setErr(''); }}>Prekliči</button>
           </div>
         </div>
       </div>}

@@ -43,49 +43,49 @@ export function EmployeeView({ user, api, onLogout }: { user: User; api: Api; on
 
   return (
     <div className="page">
-      <TopBar name={user.name} onLogout={onLogout} center={active && <span className="pill">● V DELU</span>} />
+      <TopBar name={user.name} onLogout={onLogout} center={active && <span className="pill">V delu</span>} />
       <Ticker active={!!active} name={first} />
       <main className="wrap" style={{ maxWidth: 900 }}>
-        <h1 className="h-xl su">{first.toUpperCase()}</h1>
+        <h1 className="h-xl su">Živjo, {first}</h1>
         <p className="sub">{new Date().toLocaleDateString('sl-SI', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</p>
         <div className="stats">
-          <Stat value={`${summary?.todayHours ?? 0}h`} label="DANES" accent />
-          <Stat value={`${summary?.weekHours ?? 0}h`} label="TA TEDEN" />
-          <Stat value={`${summary?.totalHours ?? 0}h`} label="SKUPAJ" />
+          <Stat value={`${summary?.todayHours ?? 0}h`} label="Danes" accent />
+          <Stat value={`${summary?.weekHours ?? 0}h`} label="Ta teden" />
+          <Stat value={`${summary?.totalHours ?? 0}h`} label="Skupaj" />
         </div>
-        {err && <div className="err">✕ {err}</div>}
+        {err && <div className="err">{err}</div>}
         <section className="box big su" style={{ marginBottom: 24 }}>
           <div className={`timer${active ? ' on' : ''}`}>
             {active && <div className="hatch" />}
-            <div className="since">{active ? `// ZAČETEK: ${fmtTime(active.start_time)}` : '// ČAKAM NA ZAČETEK'}</div>
+            <div className="since">{active ? `Začetek: ${fmtTime(active.start_time)}` : 'Čakam na začetek'}</div>
             <div className="clock">{fmtClock(elapsed)}</div>
           </div>
           <div style={{ padding: 24 }}>
-            <button className={`btn full ${active ? 'blood' : 'acid'}`} onClick={toggle}>{active ? '■ ZAKLJUČI DELO' : '▶ ZAČNI DELO'}</button>
+            <button className={`btn full ${active ? 'blood' : 'acid'}`} onClick={toggle}>{active ? 'Zaključi delo' : 'Začni delo'}</button>
           </div>
         </section>
 
         {findings.length > 0 && (
           <section className="box su" style={{ marginBottom: 24 }}>
-            <div className="toolbar" style={{ background: 'var(--ink)', color: 'var(--acid)' }}><span className="logo" style={{ fontSize: 20 }}>OPOZORILA ZA MOJE URE</span></div>
+            <div className="toolbar" ><span className="panel-title">Opozorila za moje ure</span></div>
             {findings.map((f, i) => <FindingItem key={i} f={f} />)}
           </section>
         )}
 
         <section className="box su">
-          <div className="toolbar" style={{ background: 'var(--ink)' }}>
-            <span className="logo" style={{ fontSize: 20 }}>MOJE EVIDENCE</span>
-            <span className="count" style={{ color: 'var(--acid)' }}>{records.length} ZAPISOV</span>
+          <div className="toolbar">
+            <span className="panel-title">Moje evidence</span>
+            <span className="count">{records.length} zapisov</span>
           </div>
-          {loading ? <div className="empty">NALAGAM…</div> : records.length === 0 ? <div className="empty">— ŠE NI ZAPISOV —</div> : (
+          {loading ? <div className="empty">Nalagam…</div> : records.length === 0 ? <div className="empty">Še ni zapisov</div> : (
             <div style={{ overflowX: 'auto' }}>
               <table>
-                <thead><tr><th>DATUM</th><th>ZAČETEK</th><th>KONEC</th><th>TRAJANJE</th></tr></thead>
+                <thead><tr><th>Datum</th><th>Začetek</th><th>Konec</th><th>Trajanje</th></tr></thead>
                 <tbody>{records.map(r => (
                   <tr key={r.id}>
                     <td>{fmtDate(r.start_time)}</td>
                     <td className="start">{fmtTime(r.start_time)}</td>
-                    <td>{r.end_time ? fmtTime(r.end_time) : <span className="live">V DELU</span>}</td>
+                    <td>{r.end_time ? fmtTime(r.end_time) : <span className="live">v delu</span>}</td>
                     <td>{r.end_time ? <span className="dur">{fmtDur(r.start_time, r.end_time)}</span> : '—'}</td>
                   </tr>))}
                 </tbody>
