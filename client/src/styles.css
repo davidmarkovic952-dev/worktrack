@@ -24,8 +24,7 @@ button{font:inherit;cursor:pointer}
 .who{display:flex;gap:14px;align-items:center;font-size:13px;color:#c9cde0}
 .ticker{display:none}
 
-.h-xl{font-weight:800;font-size:clamp(36px,6vw,64px);line-height:1;letter-spacing:-.04em;color:#fff;text-transform:lowercase}
-.h-xl::first-letter{text-transform:uppercase}
+.h-xl{font-weight:800;font-size:clamp(36px,6vw,64px);line-height:1;letter-spacing:-.04em;color:#fff}
 .sub{font-size:14px;color:#aab0c8;margin-top:10px}
 .label{font-size:13px;font-weight:600;color:var(--muted);display:block;margin-bottom:6px}
 
@@ -54,16 +53,14 @@ button{font:inherit;cursor:pointer}
 .ok{background:#e3f6ec;color:#0f7a4c;border-radius:999px;padding:5px 12px;font-weight:700;font-size:12px}
 
 .tabs{display:inline-flex;flex-wrap:wrap;gap:4px;padding:5px;margin-bottom:16px;background:var(--card);border:1px solid var(--line);border-radius:999px;box-shadow:var(--sh)}
-.tabs button{padding:9px 18px;border:0;border-radius:999px;background:transparent;color:var(--muted);font-weight:700;font-size:14px;text-transform:lowercase}
-.tabs button::first-letter{text-transform:uppercase}
+.tabs button{padding:9px 18px;border:0;border-radius:999px;background:transparent;color:var(--muted);font-weight:700;font-size:14px}
 .tabs button.on{background:var(--ink);color:#fff}
 .tabpanel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden}
 .toolbar{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#fafbfd}
 .toolbar .count{margin-left:auto;font-size:12px;color:var(--muted)}
 .toolbar .sub{color:var(--muted)}
 table{width:100%;border-collapse:collapse}
-th{text-align:left;padding:12px 16px;font-size:12px;font-weight:700;color:var(--muted);border-bottom:1px solid var(--line);white-space:nowrap;text-transform:lowercase}
-th::first-letter{text-transform:uppercase}
+th{text-align:left;padding:12px 16px;font-size:12px;font-weight:700;color:var(--muted);border-bottom:1px solid var(--line);white-space:nowrap}
 td{padding:12px 16px;font:13px var(--mono);border-bottom:1px solid #eef0f5;white-space:nowrap;font-variant-numeric:tabular-nums}
 tr:last-child td{border-bottom:0}
 tr:hover td{background:#f6f8ff}
@@ -90,8 +87,7 @@ td.start{color:var(--blue);font-weight:700}
 .finding h4 small{font-weight:500}
 .finding p{margin:4px 0;font-size:14px}
 .finding small{font-size:12px;color:var(--muted)}
-.sev{font-weight:700;font-size:11px;padding:3px 9px;border-radius:999px;color:#a8282c;background:#fdecec;text-transform:lowercase}
-.sev::first-letter{text-transform:uppercase}
+.sev{font-weight:700;font-size:11px;padding:3px 9px;border-radius:999px;color:#a8282c;background:#fdecec}
 .sev.warning{color:#94600a;background:#fff3dc}
 .sev.unknown{color:#4b5163;background:#eceef4}
 
